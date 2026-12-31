@@ -1,0 +1,57 @@
+/// <reference path="../pb_data/types.d.ts" />
+// Kapalı işletmede kurallar her şeyi gizler. Müşteri sayfasının "hizmet vermiyor" ile
+// "geçersiz adres" ayrımını yapabilmesi için QR sahibine yalnızca bu tek bilgi verilir.
+routerAdd('GET', '/api/servo/masa', (e) => {
+  const qr = e.request.header.get('X-QR')
+  if (!qr) throw new NotFoundError()
+  let masa
+  try {
+    masa = e.app.findFirstRecordByData('masalar', 'qr_anahtari', qr)
+  } catch {
+    throw new NotFoundError()
+  }
+  return e.json(200, { hizmette: e.app.findRecordById('isletmeler', masa.get('isletme')).getBool('aktif') })
+})
+
+// Sipariş akışı (servo.js). Her işleyici ayrı bağlamda çalıştığı için modül içeride yüklenir.
+routerAdd('GET', '/api/servo/oturum', (e) => require(`${__hooks}/servo.js`).oturum(e))
+routerAdd('POST', '/api/servo/katil', (e) => require(`${__hooks}/servo.js`).katil(e))
+routerAdd('POST', '/api/servo/siparis', (e) => require(`${__hooks}/servo.js`).siparis(e))
+routerAdd('POST', '/api/servo/sepet', (e) => require(`${__hooks}/servo.js`).sepet(e))
+routerAdd('POST', '/api/servo/siparis/{id}/degistir', (e) => require(`${__hooks}/servo.js`).degistir(e))
+routerAdd('POST', '/api/servo/personel/masa/{id}/ac', (e) => require(`${__hooks}/servo.js`).masayiAc(e))
+routerAdd('POST', '/api/servo/personel/masa/{id}/kapat', (e) => require(`${__hooks}/servo.js`).masayiKapat(e))
+routerAdd('POST', '/api/servo/personel/siparis/{id}/durum', (e) => require(`${__hooks}/servo.js`).durum(e))
+routerAdd('POST', '/api/servo/personel/siparis/{id}/istek', (e) => require(`${__hooks}/servo.js`).istek(e))
+routerAdd('POST', '/api/servo/cagri', (e) => require(`${__hooks}/servo.js`).cagri(e))
+routerAdd('POST', '/api/servo/personel/cagri/{id}', (e) => require(`${__hooks}/servo.js`).cagriKapat(e))
+routerAdd('POST', '/api/servo/personel/urun/{id}/tukendi', (e) => require(`${__hooks}/servo.js`).tukendi(e))
+routerAdd('GET', '/api/servo/personel/hesaplar', (e) => require(`${__hooks}/servo.js`).hesaplar(e))
+routerAdd('POST', '/api/servo/personel/masa/{id}/kisi', (e) => require(`${__hooks}/servo.js`).kisi(e))
+routerAdd('POST', '/api/servo/personel/masa/{id}/odeme', (e) => require(`${__hooks}/servo.js`).odeme(e))
+routerAdd('POST', '/api/servo/personel/odeme/{id}/sil', (e) => require(`${__hooks}/servo.js`).odemeSil(e))
+routerAdd('POST', '/api/servo/personel/kalem/{id}/paylas', (e) => require(`${__hooks}/servo.js`).paylas(e))
+routerAdd('POST', '/api/servo/personel/masa/{id}/yontem', (e) => require(`${__hooks}/servo.js`).yontem(e))
+routerAdd('POST', '/api/servo/personel/masa/{id}/adsiz', (e) => require(`${__hooks}/servo.js`).adsizEkle(e))
+routerAdd('POST', '/api/servo/personel/misafir/{id}/sil', (e) => require(`${__hooks}/servo.js`).adsizSil(e))
+// İşletme yönetimi (yonetim.js)
+routerAdd('POST', '/api/servo/personel/davet', (e) => require(`${__hooks}/yonetim.js`).davet(e))
+routerAdd('GET', '/api/servo/personel/ekip', (e) => require(`${__hooks}/yonetim.js`).ekip(e))
+routerAdd('POST', '/api/servo/personel/uye/{id}/durum', (e) => require(`${__hooks}/yonetim.js`).uyeDurum(e))
+routerAdd('GET', '/api/servo/personel/ozet', (e) => require(`${__hooks}/yonetim.js`).ozet(e))
+routerAdd('POST', '/api/servo/davet', (e) => require(`${__hooks}/yonetim.js`).davetBilgisi(e))
+routerAdd('POST', '/api/servo/davet/katil', (e) => require(`${__hooks}/yonetim.js`).davetKatil(e))
+// Fiş yazıcısı (yazici.js)
+routerAdd('GET', '/api/servo/personel/yazici', (e) => require(`${__hooks}/yazici.js`).bilgi(e))
+routerAdd('POST', '/api/servo/personel/yazici/anahtar', (e) => require(`${__hooks}/yazici.js`).anahtarUret(e))
+routerAdd('POST', '/api/servo/personel/yazici/anahtar/sil', (e) => require(`${__hooks}/yazici.js`).anahtarSil(e))
+routerAdd('POST', '/api/servo/personel/siparis/{id}/yeniden-bas', (e) => require(`${__hooks}/yazici.js`).yenidenBas(e))
+routerAdd('POST', '/api/servo/personel/fis/{id}/yeniden-bas', (e) => require(`${__hooks}/yazici.js`).fisiBas(e))
+routerAdd('GET', '/api/servo/kopru/isler', (e) => require(`${__hooks}/yazici.js`).isler(e))
+routerAdd('POST', '/api/servo/kopru/is/{id}', (e) => require(`${__hooks}/yazici.js`).isaretle(e))
+// Asistan (asistan.js)
+routerAdd('POST', '/api/servo/asistan', (e) => require(`${__hooks}/asistan.js`).sor(e))
+routerAdd('GET', '/api/servo/personel/asistan', (e) => require(`${__hooks}/asistan.js`).durum(e))
+cronAdd('asistan_temizle', '41 3 * * *', () => require(`${__hooks}/asistan.js`).temizle($app))
+cronAdd('bos_masa', '* * * * *', () => require(`${__hooks}/servo.js`).temizle())
+cronAdd('davet_temizle', '17 3 * * *', () => require(`${__hooks}/yonetim.js`).davetTemizle($app))

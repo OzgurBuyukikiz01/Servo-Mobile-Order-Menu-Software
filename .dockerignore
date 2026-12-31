@@ -1,0 +1,15 @@
+**/.env
+**/.env.*
+.git
+.claude
+node_modules
+assistant
+cikti
+docs
+kopru
+pb/indirme
+pb/pb_data*
+pb/pocketbase
+pb/pocketbase.exe
+test-results
+web/dist

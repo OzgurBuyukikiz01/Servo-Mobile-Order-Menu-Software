@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Servo</title>
+    <!-- İlk kare beyaz parlamasın: zemin rengi; karşılama çıkacaksa bir önceki ziyarette saklanan işletme rengi. -->
+    <style>html { background: #eef3f5; }</style>
+    <script>
+      try {
+        const m = location.pathname.match(/^\/m\/([a-z0-9-]+)\//)
+        const k = m && JSON.parse(localStorage.getItem('servo_karsilama:' + m[1]))
+        if (k && /^#[0-9a-f]{6}$/i.test(k.renk) && !(Date.now() - k.an >= 0 && Date.now() - k.an < 10800000)) {
+          document.documentElement.style.background = k.renk
+          document.documentElement.style.setProperty('--onboyama-yazi', k.yazi)
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

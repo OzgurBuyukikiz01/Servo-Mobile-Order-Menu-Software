@@ -1,0 +1,21 @@
+name: Öneri / Suggest an idea
+description: Eksik gördüğünüz bir şey / Something you are missing
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bu sayfa herkese açıktır; işletme ve müşteri bilgisi yazmayın. / This page is public; do not include business or customer data.
+        Kapsam dışı: ödeme alma, POS, stok, muhasebe, paket servis. / Out of scope: payments, POS, stock, accounting, delivery.
+  - type: textarea
+    id: sorun
+    attributes:
+      label: Hangi durumda zorlanıyorsunuz? / What situation is difficult today?
+    validations:
+      required: true
+  - type: textarea
+    id: oneri
+    attributes:
+      label: Ne olmasını isterdiniz? / What would you like to happen?
+    validations:
+      required: true

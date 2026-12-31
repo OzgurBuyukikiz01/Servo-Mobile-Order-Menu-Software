@@ -1,0 +1,73 @@
+/* Sipariş ve panel denetimleri. Renkler Porselen'den, vurgu işletmeden; yön için mantıksal özellikler. */
+:is(.alt-cubuk, .pencere, .panel) button {
+  min-block-size: 2.75rem; padding-inline: 1rem; border: 1px solid var(--cizgi); border-radius: 0.75rem;
+  background: var(--yuzey); color: var(--metin); font: inherit; font-weight: 600; cursor: pointer;
+}
+:is(.alt-cubuk, .pencere, .panel) button.ana { background: var(--vurgu, var(--metin)); color: var(--vurgu-ustu, var(--yuzey)); border-color: var(--vurgu-kenar, transparent); }
+:is(.alt-cubuk, .pencere, .panel) button:disabled { opacity: 0.45; cursor: default; }
+/* bekleyen çağrı bir durum bildirir, okunmalı */
+.pencere button.bekliyor:disabled { opacity: 1; color: var(--soluk); border-style: dashed; }
+.ikili > button.zil { flex: none; inline-size: 2.75rem; padding: 0; }
+.zil svg { inline-size: 1.375rem; block-size: 1.375rem; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.alt-cubuk .ikili > button.zil.bekliyor { background: var(--vurgu); color: var(--vurgu-ustu); border-color: var(--vurgu-kenar); }
+.alt-cubuk .zil.bekliyor svg { fill: currentColor; }
+.cagir { display: grid; gap: 0.75rem; margin-block-start: 0.75rem; }
+:is(.alt-cubuk, .pencere, .panel) input:not([type='radio'], [type='checkbox']) {
+  inline-size: 100%; min-block-size: 2.75rem; padding-inline: 0.75rem; border: 1px solid var(--cizgi); border-radius: 0.75rem;
+  background: var(--yuzey); color: var(--metin); font: inherit; font-size: 1rem;
+}
+.hata, .satirlar p.hata, .panel button.hata { color: #9b1c1c; font-weight: 600; }
+
+/* alttaki çubuk menünün son satırını örtmesin */
+body:has(.alt-cubuk) main.govde { padding-block-end: calc(6.5rem + env(safe-area-inset-bottom)); }
+.alt-cubuk {
+  position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 2; display: grid; gap: 0.5rem; max-inline-size: 40rem; margin-inline: auto;
+  padding: 0.75rem 0.75rem max(0.75rem, env(safe-area-inset-bottom)); border-block-start: 1px solid var(--cizgi); background: var(--yuzey); text-align: center;
+}
+.alt-cubuk form { display: flex; gap: 0.5rem; }
+.alt-cubuk form button { flex: none; }
+.ikili { display: flex; gap: 0.5rem; align-items: center; }
+.ikili > button { flex: 1; }
+
+.urun .ekle {
+  flex: none; align-self: center; inline-size: 2.75rem; block-size: 2.75rem; border: 1px solid var(--vurgu-kenar); border-radius: 999px;
+  background: var(--vurgu); color: var(--vurgu-ustu); font: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer;
+}
+
+.pencere {
+  inline-size: min(40rem, 100%); max-inline-size: 100%; max-block-size: 85dvh; margin: auto auto 0; padding: 1rem;
+  border: 0; border-radius: 1.125rem 1.125rem 0 0; background: var(--yuzey); color: var(--metin);
+}
+.pencere:focus { outline: none; }
+.pencere::backdrop { background: rgb(20 48 59 / 0.5); }
+.pencere header { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+.pencere h2 { margin: 0; padding: 0; color: var(--metin); }
+.pencere form, .pencere section.siparis { display: grid; gap: 0.75rem; margin-block-start: 0.75rem; }
+.pencere > .ana { inline-size: 100%; }
+.pencere fieldset { margin: 0; padding: 0; border: 0; }
+.pencere legend { font-weight: 600; }
+.pencere label { display: flex; align-items: center; gap: 0.625rem; min-block-size: 2.75rem; }
+.pencere label input { inline-size: 1.25rem; block-size: 1.25rem; accent-color: var(--vurgu); }
+.satirlar { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding-block: 0.5rem; border-block-end: 1px solid var(--cizgi); }
+.satirlar > div { min-inline-size: 0; flex: 1; }
+.satirlar p { color: var(--soluk); font-size: 0.875rem; }
+.adet { display: inline-flex; flex: none; align-items: center; gap: 0.25rem; }
+.adet button { inline-size: 2.75rem; padding: 0; }
+.adet output { min-inline-size: 2ch; text-align: center; font-weight: 600; }
+.toplam { display: flex; justify-content: space-between; margin-block: 0.75rem; font-size: 1.125rem; }
+.durum { display: inline-block; margin-inline-start: 0.5rem; color: var(--soluk); font-size: 0.875rem; font-weight: 400; }
+
+/* asistan paneli: uzun durur ki klavye açılınca üstteki alan görünsün */
+.pencere.pencere-uzun { block-size: 85dvh; }
+.asistan-ust { display: flex; align-items: center; gap: 0.75rem; color: var(--soluk); font-size: 0.875rem; }
+.asistan-ust img { flex: none; inline-size: 4.5rem; block-size: auto; }
+.pencere .asistan label.alan { display: grid; gap: 0.25rem; font-weight: 600; }
+.pencere .asistan label.alan input { inline-size: 100%; block-size: auto; }
+.hazir { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 0.75rem; }
+.yanit .sorulan { color: var(--soluk); }
+.kartlar { padding: 0; list-style: none; }
+.kartlar button { flex: none; inline-size: 2.75rem; padding: 0; }
+.sr-only { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.noktalar { animation: nokta 1.2s ease-in-out infinite alternate; letter-spacing: 0.2em; }
+@keyframes nokta { from { opacity: 0.25; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .noktalar { animation: none; } }

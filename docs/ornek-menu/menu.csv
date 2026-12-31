@@ -1,0 +1,5 @@
+kategori;kategori_en;ad;ad_en;aciklama;aciklama_en;fiyat;alerjenler;fotograf;secenekler;secenekler_en
+Kahve;Coffee;Espresso;Espresso;;;90;;;;
+Kahve;Coffee;Latte;Latte;Sütlü espresso;Espresso with milk;150;süt;;Süt: Bitkisel süt=60;Milk: Plant-based milk
+Matcha;Matcha;Matcha latte;Matcha latte;;;180;süt;;Süt: Bitkisel süt=60 | Boy: Orta=0 / Büyük=30;Milk: Plant-based milk | Size: Medium / Large
+Tatlı;Dessert;San Sebastian cheesecake;San Sebastian cheesecake;"Bask usulü; içi akışkan";"Basque style; soft centre";220,00;süt, yumurta, gluten;;;

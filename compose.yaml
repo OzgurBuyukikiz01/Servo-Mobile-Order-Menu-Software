@@ -1,0 +1,53 @@
+# Kurulum: README. Başlat: docker compose up -d   Asistanla: docker compose --profile asistan up -d
+# Yazıcı köprüsü burada değildir: kafenin ağındaki bilgisayarda çalışır (docs/YAZICI.md).
+name: servo
+
+services:
+  servo:
+    build: .
+    image: servo:0.1.0
+    pull_policy: build # yerelde derlenir, internette aranmaz
+    restart: unless-stopped
+    ports:
+      - "${SERVO_DINLE:-127.0.0.1}:${SERVO_PORT:-8090}:8090"
+    env_file:
+      - path: assistant/.env
+        required: false
+    environment:
+      PB_SUPERUSER_EMAIL: "${PB_SUPERUSER_EMAIL:?eksik, .env.example dosyasina bakin}"
+      PB_SUPERUSER_PASSWORD: "${PB_SUPERUSER_PASSWORD:?eksik, .env.example dosyasina bakin}"
+      SEED_PASSWORD: "${SEED_PASSWORD:-}"
+      # komutların yazdığı bağlantıların kökü; kapsayıcı dışarıdaki portu bilemez
+      SERVO_ADRES: "${SERVO_ADRES:-http://127.0.0.1:${SERVO_PORT:-8090}}"
+      ASISTAN_SERVIS: http://127.0.0.1:8095
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - veri:/app/pb/pb_data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8090/api/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+  asistan:
+    profiles: [asistan]
+    build: assistant
+    image: servo-asistan:0.1.0
+    pull_policy: build
+    restart: unless-stopped
+    # sunucuyla aynı ağ alanı: servis dışarıya port açmadan 127.0.0.1'de kalır
+    network_mode: "service:servo"
+    depends_on:
+      servo:
+        condition: service_healthy
+        restart: true
+    env_file:
+      - path: assistant/.env
+        required: false
+    environment:
+      ASISTAN_SERVIS: http://127.0.0.1:8095
+
+volumes:
+  veri:

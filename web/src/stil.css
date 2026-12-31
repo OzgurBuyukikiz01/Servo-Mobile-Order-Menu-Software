@@ -1,0 +1,110 @@
+/* SPEC "Görsel kimlik" (Porselen). Renkler renk.ts'ten gelir. Yön için mantıksal özellikler kullan, left/right değil. */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* zemin html'de: ön boyama (index.html) body boşken de görünsün */
+html { background: var(--zemin); }
+
+body {
+  margin: 0;
+  color: var(--metin);
+  font: 1rem/1.5 'Onest', system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+h1, h2 { font-weight: 600; }
+ul { list-style: none; }
+
+main {
+  max-inline-size: 40rem;
+  margin-inline: auto;
+  padding: 1rem 1.25rem 2rem;
+  padding-block-end: max(2rem, env(safe-area-inset-bottom));
+}
+
+/* ön boyama işletme rengindeyse yazı o rengin üstünde okunur (index.html) */
+.yukleniyor { color: var(--onboyama-yazi, var(--metin)); opacity: 0; animation: gorun 0s 1s forwards; }
+@keyframes gorun { to { opacity: 1; } }
+
+.yapisik { position: sticky; inset-block-start: 0; z-index: 2; background: var(--zemin); }
+
+/* başlık şeridi */
+.tabela { display: flex; align-items: center; gap: 0.75rem; min-block-size: 3.25rem; padding: 0.25rem 1rem; background: var(--vurgu); color: var(--vurgu-ustu); }
+.tabela h1 { flex: 1; font-size: 1.125rem; line-height: 1.2; min-inline-size: 0; }
+/* logo her renkte seçilsin diye beyaz karoda */
+.tabela .logo { flex: none; block-size: 2.5rem; max-inline-size: 4rem; object-fit: contain; padding: 0.25rem; border-radius: 0.5rem; background: var(--yuzey); }
+.masa { flex: 0 0 32%; container-type: inline-size; font-size: 0.75rem; line-height: 1.2; font-weight: 600; text-align: end; }
+/* --harf: ad uzunluğu; kısa ad büyük, uzun ad sığacak kadar küçülür */
+.masa b { display: block; font-size: max(0.875rem, min(1.5rem, calc(170cqi / var(--harf)))); line-height: 1.1; font-weight: 400; }
+
+/* Servo'nun durduğu boşluk ve menü kutusunun üst kenarı */
+/* Servo dönerken saç tuvali sağdan taşar; yatay kaydırma doğmasın */
+.ust { --sw: 10.5rem; position: relative; max-inline-size: 40rem; margin-inline: auto; padding: calc(var(--sw) * 0.614 + 0.5rem) 0.75rem 0; overflow-x: clip; }
+.raf { position: relative; z-index: 1; display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 0.75rem 0.5rem; border-radius: 1.125rem 1.125rem 0 0; border-block-end: 1px solid var(--cizgi); background: var(--yuzey); }
+.raf .sekmeler { flex: 1; min-inline-size: 0; }
+main.govde { padding: 0 0.75rem 2rem; padding-block-end: max(2rem, env(safe-area-inset-bottom)); max-inline-size: 40rem; }
+.kutu { padding-block: 0.25rem 0.75rem; border-radius: 0 0 1.125rem 1.125rem; background: var(--yuzey); }
+.dil-kutusu { position: relative; flex: none; }
+.dil-kutusu button { display: grid; place-items: center; inline-size: 3rem; block-size: 2.75rem; padding: 0; border: 1px solid var(--cizgi); border-radius: 0.75rem; background: var(--yuzey); cursor: pointer; }
+/* bayrağın beyazı kutuya karışmasın */
+.dil-kutusu img { inline-size: 2rem; box-shadow: 0 0 0 1px var(--cizgi); }
+.dil-listesi { position: absolute; inset-block-start: calc(100% + 0.25rem); inset-inline-end: 0; display: grid; gap: 0.25rem; z-index: 1; }
+
+.karsilama { position: fixed; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 2rem; text-align: center; cursor: pointer; transition: opacity 0.3s ease-out; }
+.karsilama strong { font-size: 2.25rem; font-weight: 600; line-height: 1.15; }
+/* logo: yalnız üst sınır; kendi boyutundan büyümez */
+.karsilama .logo { max-block-size: 8rem; max-inline-size: 100%; padding: 0.5rem; border-radius: 1rem; background: var(--yuzey); }
+.karo { inline-size: 15rem; max-inline-size: 100%; padding-block-start: 0.75rem; border-radius: 1.5rem; background: var(--yuzey); }
+/* tuvalin tamamı; alt kenar (kutunun arkasında kalan dolgu) maskeyle solar, düz kesik görünmez */
+.ucan { display: block; transform-origin: 0 0; }
+.el-sallayan { display: block; position: relative; transform-origin: 50% 92%; }
+.el-sallayan img { display: block; inline-size: 100%; block-size: auto; -webkit-mask-image: linear-gradient(#000 78%, transparent 93%); mask-image: linear-gradient(#000 78%, transparent 93%); }
+/* sallanan el gövdenin üstünde, aynı tuvalde; dönme noktası bilek (görsele ait, yöne göre değişmez) */
+.el-sallayan .el { position: absolute; inset: 0; transform-origin: 33.2% 85.3%; }
+.karsilama p { font-size: 1.25rem; }
+.karsilama.soluyor { opacity: 0; pointer-events: none; }
+/* zıplama: önce yazılar ve karo kaybolur, sonra zemin solar (Servo zeminin parçası değil, solmaz) */
+.karsilama.ucuyor { transition: background-color 0.48s linear 0.1s; }
+.ucuyor > strong, .ucuyor > .logo, .ucuyor > p { opacity: 0; transition: opacity 0.17s linear; }
+.ucuyor .karo { background: transparent; transition: background-color 0.17s linear; }
+@media (prefers-reduced-motion: reduce) { .karsilama { transition: none; } }
+
+.uyari { margin-block-start: 0.75rem; padding-inline: 0.75rem; color: var(--soluk); font-size: 0.875rem; }
+
+.sekmeler { display: flex; gap: 0.5rem; overflow-x: auto; padding-block: 0.25rem; }
+.sekmeler button {
+  flex: none;
+  min-block-size: 2.75rem;
+  padding-inline: 1rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  overflow-wrap: normal;
+  cursor: pointer;
+}
+.sekmeler button[aria-pressed='true'] {
+  background: var(--vurgu);
+  color: var(--vurgu-ustu);
+  border-color: var(--vurgu-kenar);
+  font-weight: 600;
+}
+
+h2 { font-size: 1.375rem; color: var(--vurgu-yazi); margin-block: 0.75rem 0.25rem; padding-inline: 0.75rem; }
+
+.urun { display: flex; gap: 0.75rem; padding: 0.75rem; }
+.urun + .urun { border-block-start: 1px solid var(--cizgi); }
+.urun img { flex: none; inline-size: 4.5rem; block-size: 4.5rem; border-radius: 0.625rem; object-fit: cover; background: var(--cizgi); }
+.bilgi { flex: 1; min-inline-size: 0; }
+.satir { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+.satir h3 { font-size: 1rem; font-weight: 600; }
+.fiyat { font-weight: 600; white-space: nowrap; }
+.bilgi p { color: var(--soluk); font-size: 0.875rem; }
+.bilgi .alerjen { margin-block-start: 0.25rem; }
+
+/* Tükenen ürün: kart zemine gömülür, yazı soluk ve ince, fotoğraf renksiz. Yazı yine 4,5:1 üstünde. */
+.tukendi { background: var(--zemin); color: var(--soluk); cursor: pointer; }
+.tukendi h3, .tukendi .fiyat { font-weight: 400; }
+.tukendi img { filter: grayscale(1); opacity: 0.4; }
+.bilgi .etiket { font-weight: 600; }

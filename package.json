@@ -1,0 +1,43 @@
+{
+  "name": "servo",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "setup": "node pb/download.mjs && node --env-file-if-exists=.env pb/superuser.mjs",
+    "pb": "node pb/serve.mjs",
+    "seed": "node --env-file-if-exists=.env pb/seed.mjs",
+    "dev": "vite web",
+    "build": "tsc -p web && vite build web",
+    "test": "node --experimental-eventsource --test --test-concurrency=1 \"pb/tests/*.test.mjs\" \"web/testler/*.test.mjs\"",
+    "trial": "playwright test",
+    "import": "node --env-file-if-exists=.env pb/ice-aktar.mjs",
+    "isletme": "node --env-file-if-exists=.env pb/yonetici.mjs isletme",
+    "sahip": "node --env-file-if-exists=.env pb/yonetici.mjs sahip",
+    "personel": "node --env-file-if-exists=.env pb/yonetici.mjs personel",
+    "parola": "node --env-file-if-exists=.env pb/yonetici.mjs parola",
+    "ar": "node --env-file-if-exists=.env pb/yonetici.mjs ar",
+    "yazici": "node --env-file-if-exists=.env pb/yonetici.mjs yazici",
+    "asistan": "node --env-file-if-exists=.env pb/yonetici.mjs asistan",
+    "asistan-olcum": "node assistant/eval/olc.mjs",
+    "qr": "node --env-file-if-exists=.env pb/qr.mjs"
+  },
+  "dependencies": {
+    "pocketbase": "0.29.0",
+    "qrcode-generator": "2.0.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.4"
+  }
+}

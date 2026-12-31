@@ -1,0 +1,25 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+pb/pocketbase
+pb/pocketbase.exe
+pb/indirme/
+pb/pb_data/
+pb/pb_data_test*/
+__pycache__/
+.venv/
+test-results/
+.claude/settings.local.json
+cikti/
+kopru/ayar.ini
+kopru/durum.json
+kopru/durum.tmp
+kopru/kopru.log*
+# yalnız geliştiricinin çalışma notları
+/CLAUDE.md
+/docs/PLAN.md
+# denemelerin yazdığı görüntüler; yalnız README'dekiler depoda durur
+docs/denemeler/*
+!docs/denemeler/tanitim-*.png
